@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#eadffd"><title>The Pep Talk Dept. · Exam Week</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#27233a;background-color:#eee6ff;background-image:radial-gradient(#bfb0d9 1px,transparent 1px);background-size:18px 18px;font-family:"Trebuchet MS",Arial,sans-serif}main{width:min(100% - 36px,640px);margin:auto;padding:clamp(26px,6vh,64px) 0 40px}header{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:-.05em;font-size:1.35rem}header span{background:#282338;color:white;border-radius:50%;width:34px;height:34px;display:grid;place-items:center}article{position:relative;background:#fffdf3;border:2px solid #27233a;border-radius:6px 6px 30px 6px;box-shadow:7px 8px #27233a;margin:48px 6px 28px 0;padding:clamp(25px,6vw,54px)}article:before{content:"";position:absolute;width:104px;height:25px;background:#ffb6ce;opacity:.9;left:calc(50% - 52px);top:-14px;transform:rotate(-5deg);clip-path:polygon(2% 0,100% 0,97% 25%,100% 50%,97% 75%,100% 100%,0 100%,3% 75%,0 50%,3% 25%)}.label{font: bold .85rem 'Courier New',monospace;letter-spacing:.09em;text-transform:uppercase;margin:0 0 24px}.star{display:inline-block;font-size:3rem;color:#d74d26;line-height:1}h1{font:900 clamp(2.7rem,8.5vw,4.9rem)/.99 Georgia,serif;letter-spacing:-.065em;margin:15px 0 22px;text-wrap:balance}#detail{font-size:clamp(1.05rem,3vw,1.25rem);line-height:1.48;margin:0;max-width:40ch}button{cursor:pointer;color:inherit;font:inherit;font-weight:bold;padding:13px 19px;border:2px solid #27233a;border-radius:30px;background:#fffdf3}button:first-child{background:#d7fa76;box-shadow:2px 3px #27233a}button:active{transform:translateY(2px)}button:focus-visible{outline:3px solid #7039bb;outline-offset:4px}nav{display:flex;flex-wrap:wrap;gap:12px}
+</style></head><body><main><header><span aria-hidden="true">✳</span>The Pep Talk Dept.</header><article aria-live="polite" aria-atomic="true"><p class="label" id="label">A note for exam week</p><span class="star" aria-hidden="true">✷</span><h1 id="headline">You know more than you think.</h1><p id="detail">Remember that thing you had to look up six times? You explained it to a friend yesterday. That counts.</p></article><nav aria-label="Choose a reminder"><button id="pep">Another pep talk</button><button id="reset">Tiny study break</button></nav></main>
+<script>
+const talks=[
+["You know more than you think.","Remember that thing you had to look up six times? You explained it to a friend yesterday. That counts."],
+["Take the easy point.","Find a question you recognize. Let that one be your warm-up."],
+["Partial credit has entered the chat.","When the answer feels far away, write down the part you do know. A formula, a sketch, a first step."],
+["Your scratch paper gets it.","Put the messy version there first. Nobody needs a beautifully composed first attempt at long division."],
+["One question at a time, genius.","Cover the rest of the practice page. For the next minute, this is a one-question assignment."],
+["Give yourself a receipt.","Write down one thing you can do today that confused you last week. There it is. Evidence."],
+["Your professor is rooting for you.","Somewhere on the other side of that exam is a person hoping you remember the thing you practiced together."],
+["Start wildly small.","Open your notes. Pick one term. Explain it like you're texting a friend. Look at you, already studying."]];
+const breaks=[
+["Release the exam-week shrimp.","Uncurl your shoulders, look up from the screen, and sit however feels good for a minute."],
+["Go on a tiny field trip.","Walk to the nearest window. Find the most interesting thing outside. Your notes will wait."],
+["Hydration intermission.","Take a sip of water. Give your cup a completely unnecessary five-star review."],
+["A doodle is due.","Draw a deeply unqualified animal supervising your exam. A frog in tiny glasses feels right."],
+["Cue the dance break.","Put on the chorus of a song you love. Chair dancing absolutely counts."]];
+function deck(cards,previous=-1){
+ let remaining=[];
+ return function(){
+ if(!remaining.length){
+ remaining=cards.map((_,i)=>i);
+ for(let i=remaining.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[remaining[i],remaining[j]]=[remaining[j],remaining[i]]}
+ if(remaining.at(-1)===previous){[remaining[0],remaining[remaining.length-1]]=[remaining.at(-1),remaining[0]]}
+ }
+ previous=remaining.pop();return cards[previous];
+ };
+}
+const nextTalk=deck(talks.slice(1)),nextBreak=deck(breaks);
+function show(label,[heading,body]){
+ document.getElementById('label').textContent=label;
+ document.getElementById('headline').textContent=heading;
+ document.getElementById('detail').textContent=body;
+}
+document.getElementById('pep').onclick=()=>show('A note for exam week',nextTalk());
+document.getElementById('reset').onclick=()=>show('A tiny study break',nextBreak());
+</script></body></html>
